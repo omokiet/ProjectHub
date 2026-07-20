@@ -78,3 +78,51 @@ pub fn init_db(app: &AppHandle) -> Result<Connection> {
 
     Ok(conn)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use rusqlite::Connection;
+
+    fn setup_in_memory_db() -> Connection {
+        let conn = Connection::open_in_memory().unwrap();
+        conn.execute_batch("PRAGMA foreign_keys = ON;").unwrap();
+        // Mimic init schema
+        conn.execute_batch(
+            "
+            CREATE TABLE IF NOT EXISTS PROJECTS (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS TASKS (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                project_id INTEGER,
+                title TEXT NOT NULL,
+                FOREIGN KEY(project_id) REFERENCES PROJECTS(id) ON DELETE CASCADE
+            );
+            "
+        ).unwrap();
+        conn
+    }
+
+    #[test]
+    fn test_foreign_key_cascade_delete() {
+        let conn = setup_in_memory_db();
+        
+        // Insert Project
+        conn.execute("INSERT INTO PROJECTS (name) VALUES ('Test Project')", []).unwrap();
+        let project_id = conn.last_insert_rowid();
+
+        // Insert Task
+        conn.execute("INSERT INTO TASKS (project_id, title) VALUES (?1, 'Test Task')", [project_id]).unwrap();
+        
+        // Verify task exists
+        let task_count: i64 = conn.query_row("SELECT COUNT(*) FROM TASKS", [], |row| row.get(0)).unwrap();
+        assert_eq!(task_count, 1);
+
+        // Delete Project
+        conn.execute("DELETE FROM PROJECTS WHERE id = ?1", [project_id]).unwrap();
+
+        // Verify task was cascaded deleted (Foreign key constraint works)
+        let task_count_after: i64 = conn.query_row("SELECT COUNT(*) FROM TASKS", [], |row| row.get(0)).unwrap();
+        assert_eq!(task_count_after, 0);
+    }
+}
+
