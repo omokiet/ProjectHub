@@ -12,9 +12,9 @@ dist
 dist-ssr
 *.local
 
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
+.vscode
+.agents
+skills-lock.json
 .idea
 .DS_Store
 *.suo
