@@ -1,0 +1,36 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+
+@theme {
+  --color-primary: #171717;
+  --color-secondary: #737373;
+  --color-accent: #3b82f6; /* Electric Blue Accent */
+  
+  --color-bg-root: #f4f4f5; /* Soft Structuralism silver-grey */
+  --color-bg-card: #ffffff;
+  
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  
+  /* Cubic Beziers for fluid motion */
+  --ease-fluid: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  body {
+    @apply bg-bg-root text-primary font-sans antialiased;
+  }
+}
+
+/* Double-bezel utilities */
+@layer utilities {
+  .bezel-outer {
+    @apply p-1.5 rounded-[2rem] bg-black/5 ring-1 ring-black/5 shadow-sm;
+  }
+  .bezel-inner {
+    @apply rounded-[calc(2rem-0.375rem)] bg-bg-card shadow-[inset_0_1px_1px_rgba(255,255,255,1)];
+  }
+}
