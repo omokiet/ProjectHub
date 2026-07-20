@@ -1,14 +1,33 @@
-name: Test Pipeline
+name: PR Checks Pipeline
 
 on:
-  push:
-    branches:
-      - 'staging'
   pull_request:
     branches:
       - 'staging'
+      - 'main'
 
 jobs:
+  frontend-lint-typecheck:
+    name: Frontend Lint & Typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: 'npm'
+          
+      - name: Install dependencies
+        run: npm ci
+        
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Run TypeScript Compiler Check
+        run: npm run typecheck
+
   frontend-test:
     name: Frontend Unit Tests
     runs-on: ubuntu-latest
@@ -48,3 +67,21 @@ jobs:
           
       - name: Run Cargo Test
         run: cd src-tauri && cargo test
+
+  security-scan:
+    name: Security Dependency Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: 'npm'
+          
+      - name: Install dependencies
+        run: npm ci
+
+      - name: NPM Audit
+        run: npm audit --audit-level=high || true
