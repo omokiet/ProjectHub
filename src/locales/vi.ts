@@ -27,7 +27,8 @@ export const vi: Translations = {
   create: "Tạo",
   noGoal: "Chưa thiết lập mục tiêu.",
   created: "Đã tạo",
-  deleteProjectConfirm: "CẢNH BÁO: Xóa dự án này sẽ XÓA TOÀN BỘ CÔNG VIỆC TRONG ĐÓ! Bạn có chắc chắn không?",
+  deleteProjectConfirm:
+    "CẢNH BÁO: Xóa dự án này sẽ XÓA TOÀN BỘ CÔNG VIỆC TRONG ĐÓ! Bạn có chắc chắn không?",
 
   projectDetails: "Chi tiết dự án",
   notes: "Ghi chú",
@@ -36,7 +37,7 @@ export const vi: Translations = {
   save: "Lưu",
   delete: "Xóa",
   deleteNoteConfirm: "Xóa ghi chú này?",
-  writeMarkdown: "Viết markdown tại đây...",
+  writeMarkdown: "Viết văn bản tại đây...",
   noContent: "*Không có nội dung*",
   selectNote: "Chọn một ghi chú hoặc tạo mới để bắt đầu.",
   enterNoteTitle: "Nhập tiêu đề ghi chú:",
@@ -71,7 +72,7 @@ export const vi: Translations = {
   exportJson: "Xuất JSON",
   language: "Ngôn ngữ",
   languageDesc: "Chọn ngôn ngữ hiển thị.",
-  
+
   newTask: "Task Mới",
   deleteTask: "Xóa Task",
   title: "Tiêu đề",
@@ -79,5 +80,5 @@ export const vi: Translations = {
   open: "Mở",
 
   cannotOpenFile: "Không thể mở file: ",
-  exportFailed: "Xuất file thất bại: "
+  exportFailed: "Xuất file thất bại: ",
 };

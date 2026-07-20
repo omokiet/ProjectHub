@@ -22,3 +22,4 @@ skills-lock.json
 *.njsproj
 *.sln
 *.sw?
+.project-root/*
