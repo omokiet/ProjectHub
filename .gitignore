@@ -24,3 +24,17 @@ skills-lock.json
 *.sw?
 .project-root/*
 .agent/
+
+HANDOFF.md
+
+# Rust/Tauri build artifacts (Nặng nhất, bắt buộc ignore)
+/src-tauri/target/
+/src-tauri/gen/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Testing
+/coverage/
