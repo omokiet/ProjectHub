@@ -10,6 +10,7 @@ ProjectHub is an offline-first, high-performance task and project management des
 - **Task Management**: Organize workflows using Kanban boards, List views, or Calendars. Supports task hierarchy (parent/sub-tasks), deadlines, and prioritization.
 - **Project & Milestone Tracking**: Group tasks into dedicated projects. The backend dynamically calculates and aggregates progress percentages.
 - **Knowledge Base**: Integrated Markdown editor for project-level notes and documentation.
+- **Interactive Guide**: Built-in step-by-step interactive onboarding tour (`driver.js`) and persistent Help Center modal for seamless onboarding.
 - **File Attachments**: Attach local files directly to tasks. The system stores file paths instead of binaries to keep the database lightweight, opening files natively via the OS default application.
 - **Task Comments**: Maintain chronological logs and updates for individual tasks.
 - **Data Portability**: One-click JSON export to backup the entire workspace.

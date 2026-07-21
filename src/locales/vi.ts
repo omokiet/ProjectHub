@@ -81,4 +81,17 @@ export const vi: Translations = {
 
   cannotOpenFile: "Không thể mở file: ",
   exportFailed: "Xuất file thất bại: ",
+
+  // Guide
+  help: "Trợ giúp",
+  helpCenter: "Trung tâm trợ giúp",
+  interactiveTour: "Hướng dẫn từng phần",
+  tourDesc: "Khởi chạy hướng dẫn tương tác từng bước để làm quen với ProjectHub.",
+  manualDesc: "Hoặc đọc hướng dẫn nhanh dưới đây:",
+  manualText:
+    "1. Tạo Dự án trong tab Dự án.\n2. Thêm Công việc vào Dự án của bạn.\n3. Quản lý công việc bằng giao diện Bảng, Danh sách hoặc Lịch.\n4. Viết ghi chú và đính kèm file trực tiếp trong chi tiết công việc.",
+  tourDashboardDesc: "Xem tổng quan tiến độ các dự án và công việc.",
+  tourProjectsDesc: "Quản lý và tạo mới các dự án tại đây.",
+  tourTasksDesc: "Chuyển sang tab quản lý công việc.",
+  tourViewsDesc: "Chuyển đổi linh hoạt giữa giao diện Bảng, Danh sách và Lịch.",
 };

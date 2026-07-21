@@ -10,6 +10,7 @@ ProjectHub là một ứng dụng quản lý dự án và công việc trên Des
 - **Quản lý công việc (Task Management)**: Tổ chức công việc với giao diện dạng bảng Kanban, List hoặc Lịch (Calendar). Hỗ trợ phân cấp (sub-tasks), deadline và theo dõi mức độ ưu tiên.
 - **Quản lý dự án & cột mốc (Milestone)**: Nhóm task vào từng dự án. Backend trực tiếp tính toán, tổng hợp và hiển thị phần trăm tiến độ theo thời gian thực.
 - **Cơ sở tri thức (Knowledge Base)**: Tích hợp sẵn trình soạn thảo Markdown ngay trong ứng dụng để viết tài liệu và ghi chú dự án.
+- **Hướng dẫn sử dụng (Interactive Guide)**: Tích hợp sẵn Trung tâm trợ giúp tĩnh và Tour hướng dẫn từng bước trực quan (`driver.js`), giúp người dùng mới dễ dàng làm quen.
 - **Đính kèm File**: Cho phép đính kèm file tĩnh trực tiếp vào Task. Hệ thống chỉ lưu đường dẫn file thay vì lưu nhị phân, giúp database siêu nhẹ. Mở file bằng phần mềm mặc định của máy tính.
 - **Thảo luận (Comments)**: Lưu trữ lịch sử ghi chú, quá trình làm việc của từng Task theo dòng thời gian.
 - **Đóng gói dữ liệu (Data Portability)**: Nút Export thông minh, gom toàn bộ Project, Task, Note thành một file JSON duy nhất để lưu trữ/sao lưu.
