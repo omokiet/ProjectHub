@@ -28,7 +28,8 @@ export const en = {
   create: "Create",
   noGoal: "No goal set.",
   created: "Created",
-  deleteProjectConfirm: "DANGER: Deleting this project will ALSO DELETE ALL ITS TASKS! Are you absolutely sure?",
+  deleteProjectConfirm:
+    "DANGER: Deleting this project will ALSO DELETE ALL ITS TASKS! Are you absolutely sure?",
 
   // Project Details
   projectDetails: "Project Details",
@@ -75,17 +76,30 @@ export const en = {
   exportJson: "Export JSON",
   language: "Language",
   languageDesc: "Choose your preferred language.",
-  
+
   // Tasks Boards
   newTask: "New Task",
   deleteTask: "Delete Task",
   title: "Title",
   titlePlaceholder: "Task Title...",
   open: "Open",
-  
+
   // Errors
   cannotOpenFile: "Cannot open file: ",
-  exportFailed: "Export failed: "
+  exportFailed: "Export failed: ",
+
+  // Guide
+  help: "Help",
+  helpCenter: "Help Center",
+  interactiveTour: "Hướng dẫn từng phần",
+  tourDesc: "Start an interactive step-by-step tour to learn how to use ProjectHub.",
+  manualDesc: "Or read the quick manual below:",
+  manualText:
+    "1. Create a Project in the Projects tab.\n2. Add Tasks to your Project.\n3. Manage Tasks using Kanban, List, or Calendar views.\n4. Write notes and attach files directly inside Tasks.",
+  tourDashboardDesc: "View the overall progress of your projects and tasks.",
+  tourProjectsDesc: "Manage and create new projects here.",
+  tourTasksDesc: "Switch to the tasks management tab.",
+  tourViewsDesc: "Seamlessly switch between Board, List, and Calendar views.",
 };
 
 export type Translations = typeof en;
